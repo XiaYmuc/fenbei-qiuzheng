@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11131a">
+  <meta name="description" content="分贝求生：折翼纸飞机同人声控小游戏。声音太吵会被邻居投诉，太安静会让同接跑光；盯紧声区、接住突袭、攒满节目效果爆梗，撑满 60 秒高压直播！">
+  <title>分贝求生 · 折翼纸飞机同人小游戏</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" class="app" data-screen="menu" data-state="idle">
+
+  <!-- ======================= 首页 ======================= -->
+  <section id="menuScreen" class="screen menu-screen" aria-labelledby="gameTitle">
+    <header class="topbar">
+      <div class="brand" aria-label="分贝求生">
+        <span class="brand-mark" aria-hidden="true">📻</span>
+        <span class="brand-copy">
+          <strong>分贝求生</strong>
+          <small>折翼纸飞机 · 同人小游戏</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button class="round-btn js-sound" type="button" aria-label="切换音效" aria-pressed="true">
+          <span class="sound-ico" aria-hidden="true">🔊</span><span class="sound-label">音效</span>
+        </button>
+        <button class="round-btn" id="helpBtn" type="button">
+          <span aria-hidden="true">?</span><span>玩法</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="menu-main">
+      <section class="hero" aria-label="游戏介绍">
+        <p class="kicker"><span class="kicker-dot"></span>大型声控生存现场 · 邻居勿扰版</p>
+        <h1 class="hero-title" id="gameTitle">
+          <span class="title-line">分贝</span>
+          <span class="title-line title-line-2">求生<span class="title-en">SHHH!</span></span>
+        </h1>
+        <p class="hero-sub"><span class="hl">折翼纸飞机</span>，今晚的麦有点烫手。</p>
+        <p class="hero-desc">声音一大，邻居上门投诉；声音一小，同接直接跑光。<br>60 秒极限控声：盯紧 19 波连环突袭，接住二段回马枪；攒满节目效果就按 <b>F</b> 爆梗！</p>
+
+        <div class="rule-row" aria-label="核心规则速览">
+          <div class="rule-card rule-loud">
+            <span class="rule-ico" aria-hidden="true">😤</span>
+            <div><strong>太吵</strong><span>邻居怒气↑ 上门投诉</span></div>
+          </div>
+          <div class="rule-card rule-good">
+            <span class="rule-ico" aria-hidden="true">🎯</span>
+            <div><strong>刚好</strong><span>热度↑ 同接↑ 回状态</span></div>
+          </div>
+          <div class="rule-card rule-quiet">
+            <span class="rule-ico" aria-hidden="true">🥶</span>
+            <div><strong>太静</strong><span>同接↓ 跌破警戒线</span></div>
+          </div>
+        </div>
+        <div class="rule-extra" aria-label="进阶玩法">
+          <span><b>⚡ 19 波连环突袭</b> 短预警 + 二段回马枪，接住才加热度</span>
+          <span><b>🔥 爆梗</b> 攒满后按 <kbd>F</kbd>，5 秒 ×1.8 热度 / ×1.6 同接</span>
+        </div>
+
+        <div class="meme-strip" aria-label="折翼纸飞机表情包">
+          <div class="meme-avatar-wrap">
+            <img src="assets/avatar.jpg" alt="折翼纸飞机 B 站官方头像" class="meme-avatar" width="512" height="512">
+            <span class="sticker sticker-live">● LIVE</span>
+          </div>
+          <p class="meme-bubble">
+            <strong>“邻居又投诉了，救一下音量！”</strong>
+            <span>—— 折翼纸飞机（游戏设定）</span>
+          </p>
+          <div class="meme-red-wrap">
+            <img src="assets/meme_red.png" alt="折翼纸飞机红温表情包" class="meme-red" width="93" height="92">
+            <span class="sticker sticker-red">红温预警</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="setup-card" aria-labelledby="setupTitle">
+        <div class="setup-head">
+          <div>
+            <p class="step-label">ON AIR SETUP</p>
+            <h2 id="setupTitle">开播设置</h2>
+          </div>
+          <span class="live-pill"><i aria-hidden="true"></i>等待开播</span>
+        </div>
+
+        <div class="setup-field">
+          <div class="field-label"><span class="num">01</span>选择输入方式</div>
+          <div class="seg-control" id="inputSeg" role="group" aria-label="选择输入方式">
+            <button type="button" class="seg-btn is-active" data-input="sim" aria-pressed="true">⌨️ 键鼠体感</button>
+            <button type="button" class="seg-btn" data-input="mic" aria-pressed="false">🎤 真实麦克风</button>
+          </div>
+          <div class="input-panel" id="simPanel">
+            <p>按住 <kbd>↑</kbd> / <kbd>W</kbd> 大声，按住 <kbd>↓</kbd> / <kbd>S</kbd> 收声，按 <kbd>F</kbd> 爆梗。</p>
+            <p class="muted">手机 / 平板：按住底部的两个声控键；节目效果槽攒满后点「爆梗」。松手后音量会回落，记得接话。</p>
+          </div>
+          <div class="input-panel mic-panel" id="micPanel" hidden>
+            <div class="mic-preview">
+              <div class="mic-preview-head">
+                <span id="micPreviewStatus">正在连接麦克风…</span>
+                <strong><span id="micPreviewNum">--</span><small> dB</small></strong>
+              </div>
+              <div class="mic-preview-track" aria-hidden="true">
+                <span class="mic-preview-zone"></span>
+                <span class="mic-preview-fill" id="micPreviewFill"></span>
+              </div>
+              <div class="mic-preview-scale" aria-hidden="true"><span>轻声</span><span>黄金声区（参考）</span><span>炸麦</span></div>
+            </div>
+            <label class="range-row" for="micSens">
+              <span>麦克风灵敏度</span>
+              <input type="range" id="micSens" min="70" max="150" step="5" value="110" aria-label="麦克风灵敏度">
+              <output id="micSensOut" for="micSens">1.10×</output>
+            </label>
+            <p class="muted small">先对着麦克风说句话，让读数落在中间绿色区域附近；太低就调高灵敏度，太炸就调低。</p>
+          </div>
+          <p class="input-error" id="inputError" role="alert" hidden></p>
+        </div>
+
+        <div class="setup-field">
+          <div class="field-label"><span class="num">02</span>选择直播难度</div>
+          <div class="diff-grid" id="diffGrid" role="group" aria-label="选择难度">
+            <button type="button" class="diff-btn" data-diff="easy" aria-pressed="false">
+              <span class="diff-name">邻里和睦</span>
+              <span class="diff-stars" aria-hidden="true">★☆☆</span>
+              <span class="diff-desc">声区宽 · 预警长 · 教学节奏</span>
+              <span class="diff-best" data-best="easy">最佳 --</span>
+            </button>
+            <button type="button" class="diff-btn is-active" data-diff="normal" aria-pressed="true">
+              <span class="diff-flag">推荐</span>
+              <span class="diff-name">高压直播</span>
+              <span class="diff-stars" aria-hidden="true">★★☆</span>
+              <span class="diff-desc">19 波连环突袭 · 二段回马枪 · 推荐</span>
+              <span class="diff-best" data-best="normal">最佳 --</span>
+            </button>
+            <button type="button" class="diff-btn" data-diff="hard" aria-pressed="false">
+              <span class="diff-name">极限抗压</span>
+              <span class="diff-stars" aria-hidden="true">★★★</span>
+              <span class="diff-desc">极窄声区 · 超短预警 · 失误重罚</span>
+              <span class="diff-best" data-best="hard">最佳 --</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="start-btn" id="startBtn">
+          <span class="start-main">开始直播 <span aria-hidden="true">▶</span></span>
+          <span class="start-sub" id="startSub">撑满 60 秒 · 19 波突袭 + 二段回马枪</span>
+        </button>
+        <p class="best-line">本难度最高热度 <strong id="menuBest">--</strong></p>
+        <p class="privacy-line">🔒 麦克风音频只在本机浏览器实时分析，不会上传、不会保存。</p>
+      </section>
+    </main>
+
+    <footer class="menu-footer">
+      <span>粉丝自制二创 · 非官方作品</span>
+      <span class="footer-dot">·</span>
+      <span>素材来自 B 站 <a href="https://space.bilibili.com/6847617/" target="_blank" rel="noopener noreferrer">@折翼纸飞机</a> · <a href="https://live.bilibili.com/3997611" target="_blank" rel="noopener noreferrer">直播间 3997611</a></span>
+      <span class="footer-dot">·</span>
+      <span>建议佩戴耳机 / 调低音量</span>
+    </footer>
+  </section>
+
+  <!-- ======================= 游戏 ======================= -->
+  <section id="gameScreen" class="screen game-screen" aria-label="分贝求生游戏进行中" hidden>
+    <header class="hud">
+      <div class="hud-brand">
+        <img src="assets/avatar.jpg" alt="" class="hud-avatar" width="512" height="512">
+        <div class="hud-id">
+          <strong>折翼纸飞机</strong>
+          <span class="hud-live"><i aria-hidden="true"></i>直播中</span>
+        </div>
+        <div class="hp-wrap">
+          <div class="hp-label"><span>直播状态</span><b id="hpText">100</b></div>
+          <div class="mini-bar hp-bar" role="progressbar" aria-label="直播状态" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i id="hpBar"></i></div>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="timer" id="timerText" aria-label="剩余直播时间">01:00</div>
+        <div class="stage-chip" id="stageChip">热场</div>
+      </div>
+      <div class="hud-right">
+        <div class="heat-box"><span>热度</span><b id="heatText">0</b></div>
+        <button type="button" class="icon-circle js-sound" id="soundBtnGame" aria-label="切换音效" aria-pressed="true"><span class="sound-ico" aria-hidden="true">🔊</span></button>
+        <button type="button" class="icon-circle" id="pauseBtn" aria-label="暂停游戏">Ⅱ</button>
+      </div>
+    </header>
+
+    <main class="play" id="playArea">
+      <section class="stage" aria-label="直播现场">
+        <canvas id="waveCanvas" class="wave-canvas" aria-hidden="true"></canvas>
+
+        <aside class="viewer-panel" aria-label="直播间数据">
+          <div class="panel-caption"><i class="live-dot" aria-hidden="true"></i>直播数据</div>
+          <div class="viewer-head"><span>同接</span><em id="viewerTrend">+0/s</em></div>
+          <div class="viewer-number" id="viewerText">2,000</div>
+          <div class="mini-bar viewer-bar" aria-hidden="true"><i id="viewerBar"></i><b></b></div>
+          <div class="viewer-foot">同接警戒线 <span>760</span></div>
+          <div class="chat" id="chatList"></div>
+        </aside>
+
+        <div class="streamer-zone">
+          <div class="state-badge" id="stateBadge">准备开播</div>
+          <div class="webcam" id="webcam">
+            <span class="webcam-ring" aria-hidden="true"></span>
+            <img id="streamerFace" src="assets/avatar.jpg" alt="折翼纸飞机头像" width="512" height="512">
+            <span class="webcam-live">● LIVE</span>
+            <span class="webcam-sleep" aria-hidden="true">Zzz…</span>
+            <span class="webcam-steam" aria-hidden="true">♨</span>
+          </div>
+          <div class="streamer-name">折翼纸飞机 <span class="verified" aria-label="B站认证">✓</span></div>
+          <div class="eq" id="eq" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+
+        <aside class="neighbor-panel" id="neighborPanel" aria-label="邻居状态">
+          <div class="neighbor-head">
+            <span class="neighbor-title">邻居 <small>1203</small></span>
+            <span class="anger-label">怒气 <b id="angerText">0%</b></span>
+          </div>
+          <div class="door-scene">
+            <div class="door" id="door" aria-hidden="true">
+              <div class="door-frame">
+                <span class="door-num">1203</span>
+                <span class="peephole"></span>
+                <span class="door-plate">请勿扰民</span>
+                <span class="door-handle"></span>
+              </div>
+            </div>
+            <div class="neighbor-bubble" id="neighborBubble">再大声试试？</div>
+            <div class="knock-text" id="knockText">咚！咚！咚！</div>
+          </div>
+          <div class="mini-bar anger-bar" aria-hidden="true"><i id="angerBar"></i></div>
+          <div class="neighbor-note" id="neighborNote">安静中…</div>
+        </aside>
+      </section>
+
+      <div class="banner" id="banner" role="status" aria-live="polite">
+        <b id="bannerTitle"></b>
+        <span id="bannerSub"></span>
+      </div>
+
+      <section class="mixer" aria-label="声压控制台">
+        <div class="mixer-head">
+          <div class="db-box">
+            <span class="db-label">当前声压</span>
+            <strong id="dbValue">56</strong>
+            <span class="db-unit">dB</span>
+          </div>
+          <div class="state-box">
+            <strong id="stateTitle">准备开播</strong>
+            <span id="stateHint">把声音稳到绿色声区</span>
+          </div>
+          <div class="hype-box" id="hypeBox">
+            <div class="hype-meter">
+              <div class="hype-head"><span>节目效果</span><b id="hypePct">0%</b></div>
+              <div class="hype-bar" role="progressbar" aria-label="节目效果" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="hypeBar"></i></div>
+            </div>
+            <button type="button" class="hype-btn" id="hypeBtn" aria-label="释放爆梗（F 键）" disabled><kbd>F</kbd><span id="hypeBtnText">爆梗</span></button>
+          </div>
+          <div class="combo-box"><span>稳住倍率</span><strong id="comboText">x1.0</strong></div>
+        </div>
+
+        <div class="track-shell">
+          <div class="zone-tag" id="zoneTag"><span id="zoneTitle">黄金声区</span> <b id="zoneRange">42 – 70</b></div>
+          <div class="track" id="levelTrack" aria-hidden="true">
+            <div class="ghost-zone" id="ghostZone" hidden><span id="ghostLabel">落点</span></div>
+            <div class="safe-zone" id="safeZone"><div class="perfect-zone" id="perfectZone"></div></div>
+            <div class="track-ticks"></div>
+            <div class="level-marker" id="levelMarker">
+              <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+                <path d="M21.5 2.5 2.8 10.2l7.4 3.1 3.1 7.4L21.5 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="m10.2 13.3 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="track-scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        </div>
+
+        <div class="mixer-foot">
+          <div class="sim-controls" id="simControls">
+            <button type="button" class="hold-btn hold-quiet" id="quietBtn" aria-label="按住收声，降低音量">
+              <span class="hold-ico" aria-hidden="true">🤫</span><span class="hold-text">收声</span><kbd>↓ / S</kbd>
+            </button>
+            <span class="sim-hint">按住调节 · 松手回落</span>
+            <button type="button" class="hold-btn hold-loud" id="loudBtn" aria-label="按住大声，提高音量">
+              <kbd>↑ / W</kbd><span class="hold-text">大声</span><span class="hold-ico" aria-hidden="true">📢</span>
+            </button>
+          </div>
+          <div class="mic-controls" id="micControls" hidden>
+            <span class="mic-live"><i aria-hidden="true"></i>麦克风收音中 · 仅本机处理</span>
+            <label class="range-inline" for="micSensGame">灵敏度
+              <input type="range" id="micSensGame" min="70" max="150" step="5" value="110" aria-label="麦克风灵敏度">
+              <output id="micSensGameOut" for="micSensGame">1.10×</output>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <div class="countdown" id="countdown" aria-hidden="true" hidden>
+        <span class="countdown-num" id="countdownNum">3</span>
+        <span class="countdown-label" id="countdownLabel">准备开播</span>
+      </div>
+      <div class="damage-layer" id="damageLayer" aria-hidden="true"></div>
+      <div class="flash" id="flash" aria-hidden="true"></div>
+      <div class="pressure-vignette" id="pressureVignette" aria-hidden="true"></div>
+    </main>
+  </section>
+
+  <!-- ======================= 弹层 ======================= -->
+  <div class="overlay" id="helpOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal help-modal">
+      <button type="button" class="modal-x" id="helpClose" aria-label="关闭玩法说明">×</button>
+      <p class="modal-kicker">HOW TO SURVIVE</p>
+      <h2 id="helpTitle">怎么让邻居和观众都满意？</h2>
+      <p class="modal-lead">你替折翼纸飞机守住 60 秒直播：把声压保持在移动的绿色声区里，撑过 19 波连环突袭。</p>
+      <ol class="help-list">
+        <li><span class="help-num">1</span><p><b>太吵 / 太静：</b>高过绿区会惹怒邻居，怒气满格上门投诉扣 <b class="t-red">18</b>；低于绿区同接下滑，跌破警戒线同接崩盘扣 <b class="t-blue">14</b>。两种失误都会持续掉状态。</p></li>
+        <li><span class="help-num">2</span><p><b>刚好：</b>待在绿区会涨热度、涨同接、回状态。踩中正中间更窄的“完美音准”区，涨分和节目效果都会更快。</p></li>
+        <li><span class="help-num">3</span><p><b>声区突袭 + 回马枪：</b>全程 19 波突袭。看虚线落点预警（最短不足 1 秒），声区瞬移后要在绿区累计 0.24–0.34 秒才算接住。部分波次带二段变向：两段都接住才计成功，只中第一段按减伤结算；第一段漏掉后追到二段也按落空。</p></li>
+        <li><span class="help-num">4</span><p><b>爆梗：</b>待在声区会攒“节目效果”，完美音准攒得更快。攒满 100% 后按 <b>F</b> 或点“爆梗”：接下来 5 秒热度 <b>×1.8</b>、同接 <b>×1.6</b>，回状态加快，邻居怒气快退。</p></li>
+        <li><span class="help-num">5</span><p><b>越来越高压：</b>四个阶段会整体偏向安静或热闹；越接近下播，声区越窄、漂移越快、预警越短，最后 15 秒大幅收紧并连发突袭，别松劲。</p></li>
+      </ol>
+      <div class="help-stages" aria-label="直播阶段">
+        <div><b>0–15s</b><span>热场</span></div>
+        <div><b>15–30s</b><span>邻居午睡</span></div>
+        <div><b>30–45s</b><span>粉丝点歌</span></div>
+        <div><b>45–60s</b><span>冲榜冲刺</span></div>
+      </div>
+      <div class="help-controls">
+        <span><kbd>↑</kbd>/<kbd>W</kbd> 大声</span>
+        <span><kbd>↓</kbd>/<kbd>S</kbd> 收声</span>
+        <span><kbd>F</kbd> 爆梗</span>
+        <span><kbd>P</kbd>/<kbd>Esc</kbd> 暂停</span>
+      </div>
+      <button type="button" class="btn-solid btn-big" id="helpOk">知道了，去开播</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="pauseOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <div class="modal pause-modal">
+      <p class="modal-kicker">PAUSED</p>
+      <h2 id="pauseTitle">直播暂停中</h2>
+      <p class="modal-lead">喝口水，顺便想想怎么跟邻居解释。</p>
+      <div class="pause-mini" aria-hidden="true">🎙️&nbsp; ……&nbsp; 👂&nbsp; ……&nbsp; 🚪</div>
+      <div class="modal-actions">
+        <button type="button" class="btn-solid btn-big" id="resumeBtn">继续直播</button>
+        <button type="button" class="btn-ghost" id="restartBtn">重开本局</button>
+        <button type="button" class="btn-ghost" id="quitBtn">回到首页</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay result-overlay" id="resultOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+    <div class="result-card" id="resultCard">
+      <div class="result-head">
+        <div>
+          <p class="modal-kicker">STREAM REPORT</p>
+          <h2 id="resultTitle">下播结算</h2>
+          <p id="resultSub" class="result-sub"></p>
+        </div>
+        <div class="grade-stamp" id="gradeStamp" data-grade="A">
+          <span class="grade-letter" id="gradeLetter">A</span>
+          <small id="gradeWord">稳健主播</small>
+        </div>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat stat-hot"><span>最终热度</span><b id="resultScore">0</b></div>
+        <div class="stat"><span>剩余状态</span><b id="resultHP">0<small>%</small></b></div>
+        <div class="stat"><span>存活时长</span><b id="resultTime">0.0<small>s</small></b></div>
+        <div class="stat"><span>峰值同接</span><b id="resultPeak">0</b></div>
+        <div class="stat"><span>最高连击</span><b id="resultCombo">0.0<small>s</small></b></div>
+        <div class="stat"><span>完美音准时</span><b id="resultPerfect">0.0<small>s</small></b></div>
+        <div class="stat"><span>声区接招</span><b id="resultStrikes">0<small>次</small></b></div>
+        <div class="stat"><span>爆梗次数</span><b id="resultHypes">0<small>次</small></b></div>
+        <div class="stat"><span>被邻居投诉</span><b id="resultComplaints">0<small>次</small></b></div>
+        <div class="stat"><span>同接崩盘</span><b id="resultCrashes">0<small>次</small></b></div>
+      </div>
+
+      <p class="result-formula" id="resultFormula"></p>
+      <p class="result-best" id="resultBest"></p>
+
+      <div class="result-actions">
+        <button type="button" class="btn-solid btn-big" id="againBtn">再来一局</button>
+        <button type="button" class="btn-ghost" id="backMenuBtn">回到首页</button>
+        <button type="button" class="btn-ghost" id="shareBtn">复制成绩</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="boot-error" id="bootError" role="alert" hidden></div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
